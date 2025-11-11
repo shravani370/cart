@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus-Cart Chat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+body { font-family: 'Poppins', sans-serif; background: #f8fafc; margin:0; }
+header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; background:#007bff; color:white; }
+header a { color:white; text-decoration:none; }
+.chat-container { max-width:600px; margin:2rem auto; background:white; padding:1.5rem; border-radius:1rem; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.message { border-bottom:1px solid #eee; padding:0.5rem 0; }
+.message strong { color:#007bff; }
+form { display:flex; margin-top:1rem; }
+form input { flex:1; padding:0.5rem; border-radius:0.5rem 0 0 0.5rem; border:1px solid #ccc; outline:none; }
+form button { padding:0.5rem 1rem; border:none; background:#007bff; color:white; border-radius:0 0.5rem 0.5rem 0; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<header>
+<h1><i class="fas fa-comment"></i> Campus-Cart Chat</h1>
+<a href="/">Back to Home</a>
+</header>
+
+<div class="chat-container">
+  {% for msg in messages %}
+    <div class="message"><strong>{{ msg.email }}</strong>: {{ msg.message }}</div>
+  {% endfor %}
+
+  <form method="POST">
+    <input type="text" name="message" placeholder="Type your message..." required>
+    <button type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+  </form>
+</div>
+
+</body>
+</html>

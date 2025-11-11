@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | CAMPUS-CART</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --primary:#007bff; --accent:#c67b3e; --bg:#f8fafc; }
+    body { margin:0; font-family:'Poppins', sans-serif; background:var(--bg); color:#333; }
+    header { background:var(--primary); color:white; padding:1rem 2rem; display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; }
+    header h1 { margin:0; display:flex; align-items:center; gap:0.5rem; font-size:1.5rem; }
+    nav a { color:white; margin-left:1rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; }
+    main { max-width:800px; margin:2rem auto; background:white; padding:2rem; border-radius:1rem; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+    h2 { text-align:center; color:var(--primary); margin-bottom:2rem; }
+    .cart-summary { display:flex; flex-direction:column; gap:1.2rem; margin-bottom:2rem; }
+    .cart-item { display:flex; align-items:center; gap:1rem; border:1px solid #eee; padding:1rem; border-radius:0.7rem; background:#fafafa; }
+    .cart-item img { width:80px; height:80px; object-fit:cover; border-radius:0.5rem; border:1px solid #ddd; }
+    .item-details { flex:1; }
+    .item-details h3 { margin:0; font-size:1rem; color:#333; }
+    .item-details p { margin:0.2rem 0; font-size:0.9rem; color:#555; }
+    .total { font-weight:600; font-size:1.2rem; color:var(--accent); text-align:right; }
+    form { display:flex; flex-direction:column; gap:1.5rem; }
+    .cod-option { display:flex; align-items:center; gap:0.6rem; font-size:1rem; color:#333; }
+    button { background:var(--accent); color:white; border:none; padding:0.9rem; border-radius:0.5rem; font-weight:600; cursor:pointer; transition:0.3s; }
+    button:hover { background:#a65f2d; }
+    @media (max-width:768px) { main { width:90%; padding:1.5rem; } .cart-item { flex-direction:column; align-items:flex-start; } .cart-item img { width:100%; height:auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><i class="fas fa-credit-card"></i> Checkout</h1>
+  <nav>
+    <a href="/"><i class="fas fa-home"></i> Home</a>
+    <a href="/buy"><i class="fas fa-shopping-cart"></i> Buy</a>
+    <a href="/your-listings"><i class="fas fa-list"></i> Your Listings</a>
+    <a href="/cart"><i class="fas fa-cart-shopping"></i> Cart</a>
+    <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Order Summary</h2>
+
+  <div class="cart-summary">
+    {% for item in cart_items %}
+      <div class="cart-item">
+        {% if item.item.photo %}
+          <img src="{{ url_for('static', filename=item.item.photo) }}" alt="{{ item.item.name }}">
+        {% endif %}
+        <div class="item-details">
+          <h3>{{ item.item.name }}</h3>
+          <p>Price: ₹ {{ "%.2f"|format(item.item.price) }}</p>
+          <p>Seller: {{ item.item.seller.email if item.item.seller else 'Unknown' }}</p>
+        </div>
+      </div>
+    {% endfor %}
+    <div class="total">Total: ₹ {{ "%.2f"|format(total) }}</div>
+  </div>
+
+  <form action="{{ url_for('place_order') }}" method="POST">
+    <input type="radio" name="payment_method" value="cod" checked>
+    <button type="submit">Place Order</button>
+</form>
+
+</main>
+
+</body>
+</html>

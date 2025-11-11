@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Items | CAMPUS-CART</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f8fafc;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #007bff;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+nav a {
+  color: white;
+  margin-left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Main */
+main {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Product Cards */
+.product-card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: #f4f4f4;
+  padding: 5px;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+/* Card Content */
+.card-content {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.card-content h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+.card-content p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+.price {
+  font-weight: 600;
+  color: #007bff;
+  font-size: 1rem;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.actions form {
+  margin: 0;
+  display: inline;
+}
+.actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.actions button.add {
+  background: #007bff;
+}
+.actions button.buy {
+  background: #c67b3e;
+}
+.actions button.add:hover {
+  background: #0056b3;
+}
+.actions button.buy:hover {
+  background: #a86930;
+}
+
+/* Footer */
+footer {
+  background: #0056b3;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .products {
+    flex-direction: column;
+    align-items: center;
+  }
+  .product-card {
+    width: 90%;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><i class="fas fa-shopping-cart"></i> CAMPUS-CART</h1>
+  <nav>
+    <a href="/"><i class="fas fa-home"></i> Home</a>
+    <a href="/sell"><i class="fas fa-plus-circle"></i> Sell</a>
+    <a href="/buy"><i class="fas fa-shopping-cart"></i> Buy</a>
+    <a href="/your-listings"><i class="fas fa-list"></i> Your Listings</a>
+    <a href="/cart"><i class="fas fa-cart-shopping"></i> Cart</a>
+    <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+</header>
+
+<main>
+  <div class="products">
+    {% for item in items %}
+    <div class="product-card">
+      {% if item.photo %}
+        <img src="{{ url_for('static', filename=item.photo) }}" alt="{{ item.name }}">
+      {% else %}
+        <div style="height:200px; display:flex; align-items:center; justify-content:center; background:#f4f4f4; color:#888; font-size:0.9rem;">
+          No image available
+        </div>
+      {% endif %}
+      <div class="card-content">
+        <h3>{{ item.name }}</h3>
+        <p>Seller: {{ item.seller.email }}</p>
+        <p class="price">₹ {{ item.price }}</p>
+        <div class="actions">
+          <!-- Add to cart button -->
+          <form action="{{ url_for('add_to_cart', item_id=item.id) }}" method="post">
+            <button type="submit" class="add"><i class="fas fa-cart-plus"></i> Add</button>
+          </form>
+          <!-- Buy now button: add to cart and go to checkout -->
+          <form action="{{ url_for('add_to_cart', item_id=item.id) }}" method="post">
+            <input type="hidden" name="redirect_checkout" value="1">
+            <button type="submit" class="buy"><i class="fas fa-bolt"></i> Buy</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% else %}
+      <p>No items available right now.</p>
+    {% endfor %}
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2025 CAMPUS-CART | Connecting Students through Campus Marketplace</p>
+</footer>
+</body>
+</html>
